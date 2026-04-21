@@ -1,0 +1,296 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #fff6ee;
+  --color-bg-soft: #ffeede;
+  --color-panel: rgba(255, 255, 255, 0.68);
+  --color-panel-strong: rgba(255, 255, 255, 0.88);
+  --color-border: rgba(60, 26, 10, 0.1);
+  --color-border-strong: rgba(60, 26, 10, 0.2);
+  --color-ink: #2a150a;
+  --color-ink-dim: #78452a;
+  --color-ink-mute: #b18b72;
+  /* Surface = inverse of bg; use bg-surface/N for subtle overlays on the light canvas */
+  --color-surface: #1a0a05;
+  /* Semantic aliases — palette is warm: orange / burnt-rust / red, with pure white used
+     as a pill/surface color rather than a foreground ink to keep light-bg contrast. */
+  --color-cyan: #ff6a1a;    /* primary: vivid orange */
+  --color-violet: #b33410;  /* secondary: burnt rust (reads on light bg) */
+  --color-magenta: #e2232a; /* tertiary: red */
+  --color-lime: #c1500f;    /* deep amber-terracotta (replaces unreadable cream) */
+  --color-amber: #ff9f43;   /* warm amber */
+  --color-danger: #d13030;
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+
+body {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgba(255, 106, 26, 0.28), transparent 60%),
+    radial-gradient(900px 520px at -10% 20%, rgba(226, 35, 42, 0.18), transparent 55%),
+    radial-gradient(700px 500px at 50% 110%, rgba(255, 159, 67, 0.22), transparent 60%),
+    var(--color-bg);
+  background-attachment: fixed;
+}
+
+/* Subtle warm grain on the light canvas */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, rgba(60, 26, 10, 0.12), transparent 50%),
+    radial-gradient(1px 1px at 70% 40%, rgba(60, 26, 10, 0.09), transparent 50%),
+    radial-gradient(1px 1px at 30% 80%, rgba(60, 26, 10, 0.1), transparent 50%),
+    radial-gradient(1px 1px at 85% 75%, rgba(60, 26, 10, 0.08), transparent 50%),
+    radial-gradient(1px 1px at 50% 10%, rgba(60, 26, 10, 0.06), transparent 50%),
+    radial-gradient(1px 1px at 15% 60%, rgba(60, 26, 10, 0.08), transparent 50%);
+  opacity: 0.5;
+  z-index: 0;
+}
+
+.glass {
+  background: var(--color-panel);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(60, 26, 10, 0.06);
+}
+
+.glass-strong {
+  background: var(--color-panel-strong);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 20px;
+  box-shadow: 0 18px 50px rgba(60, 26, 10, 0.08);
+}
+
+.neon-ring {
+  box-shadow:
+    0 0 0 1px rgba(255, 138, 61, 0.3),
+    0 0 24px rgba(255, 138, 61, 0.22),
+    inset 0 0 20px rgba(255, 59, 59, 0.1);
+}
+
+.neon-text {
+  background: linear-gradient(90deg, #ff6a1a, #c1500f 50%, #e2232a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.neon-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 138, 61, 0.55), rgba(255, 255, 255, 0.35), rgba(255, 59, 59, 0.55), transparent);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, rgba(255, 138, 61, 0.95), rgba(255, 59, 59, 0.95));
+  color: #1a0a05;
+  border-radius: 12px;
+  padding: 10px 18px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 8px 30px rgba(255, 59, 59, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08) saturate(1.12);
+  box-shadow: 0 10px 40px rgba(255, 138, 61, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-ghost {
+  background: rgba(60, 26, 10, 0.04);
+  color: var(--color-ink);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-weight: 500;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.btn-ghost:hover {
+  background: rgba(60, 26, 10, 0.08);
+  border-color: var(--color-border-strong);
+}
+
+.input {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  color: var(--color-ink);
+  width: 100%;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.input::placeholder {
+  color: var(--color-ink-mute);
+}
+
+.input:focus {
+  outline: none;
+  border-color: rgba(255, 106, 26, 0.6);
+  box-shadow: 0 0 0 3px rgba(255, 106, 26, 0.18);
+  background: #ffffff;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  border: 1px solid rgba(255, 106, 26, 0.45);
+  background: rgba(255, 106, 26, 0.12);
+  color: #8a3a0a;
+  text-transform: lowercase;
+}
+
+.tag-violet {
+  border-color: rgba(60, 26, 10, 0.22);
+  background: rgba(255, 255, 255, 0.8);
+  color: #3a2010;
+}
+
+.tag-magenta {
+  border-color: rgba(226, 35, 42, 0.45);
+  background: rgba(226, 35, 42, 0.1);
+  color: #901014;
+}
+
+.tag-amber {
+  border-color: rgba(255, 159, 67, 0.5);
+  background: rgba(255, 159, 67, 0.15);
+  color: #8a4b0c;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(60, 26, 10, 0.15);
+  border-radius: 999px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: rgba(60, 26, 10, 0.3);
+}
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 138, 61, 0.45); }
+  50% { box-shadow: 0 0 0 10px rgba(255, 138, 61, 0); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to { background-position: 200% 0; }
+}
+
+.animate-float { animation: float-y 4.5s ease-in-out infinite; }
+.animate-pulse-glow { animation: pulse-glow 2.2s ease-out infinite; }
+.animate-fade-up { animation: fade-up 0.35s ease-out both; }
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(60, 26, 10, 0.04) 0%,
+    rgba(60, 26, 10, 0.1) 50%,
+    rgba(60, 26, 10, 0.04) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+  border-radius: 10px;
+}
+
+.prose-editor {
+  color: var(--color-ink);
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+.prose-editor h1 { font-size: 1.6rem; font-weight: 700; margin-top: 1.2em; }
+.prose-editor h2 { font-size: 1.3rem; font-weight: 600; margin-top: 1em; }
+.prose-editor h3 { font-size: 1.1rem; font-weight: 600; margin-top: 0.8em; }
+.prose-editor p { margin: 0.5em 0; }
+.prose-editor code {
+  background: rgba(255, 138, 61, 0.12);
+  border: 1px solid rgba(255, 138, 61, 0.28);
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+}
+.prose-editor a { color: #ffb080; text-decoration: underline; text-underline-offset: 3px; }
+.prose-editor blockquote {
+  border-left: 2px solid rgba(255, 59, 59, 0.55);
+  padding-left: 12px;
+  color: var(--color-ink-dim);
+  margin: 0.8em 0;
+}
+.prose-editor ul, .prose-editor ol { padding-left: 1.4em; margin: 0.5em 0; }
+.prose-editor li { margin: 0.25em 0; }
+
+/* internal-link chip rendered by editor preview */
+.ilink {
+  color: #ffc9a8;
+  border-bottom: 1px dashed rgba(255, 59, 59, 0.55);
+  padding: 0 2px;
+  cursor: pointer;
+}
+.ilink:hover { color: #fff; background: rgba(255, 59, 59, 0.12); border-radius: 4px; }
+
+.kbd {
+  display: inline-block;
+  min-width: 1.4em;
+  padding: 1px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--color-border-strong);
+  background: rgba(60, 26, 10, 0.04);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--color-ink);
+  margin-right: 6px;
+}
+
+/* focus ring utility */
+.focus-ring:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(255, 106, 26, 0.7), 0 0 0 4px rgba(255, 246, 238, 0.9);
+  border-radius: 12px;
+}
